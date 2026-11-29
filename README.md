@@ -108,13 +108,13 @@ Coursera-clone-webdev2-sem3/
    ```
 5. Open `http://127.0.0.1:8000/` in your web browser.
 
-## 10. Screenshots
-- `[Add screenshot of Home Page (/)]`
-- `[Add screenshot of Courses Catalog (/courses/)]`
-- `[Add screenshot of Course Detail Page (/course/1/)]`
-- `[Add screenshot of Categories Page (/categories/)]`
-- `[Add screenshot of Login Page (/login/)]`
-- `[Add screenshot of Sign Up Page (/signup/)]`
+## 10. Screenshots & Screen Recording
+All submission media files are included in [`recording_and_screenshots/`](recording_and_screenshots/):
+- **Screen Recording:** `recording_and_screenshots/Screen Recording 2026-11-29 at 6.20.00 PM.mov`
+- **Categories Page Screenshot:** `recording_and_screenshots/Screenshot 2026-11-29 at 6.21.15 PM.png`
+- **Courses Catalog Screenshot:** `recording_and_screenshots/Screenshot 2026-11-29 at 6.21.25 PM.png`
+- **Categories View Screenshot:** `recording_and_screenshots/Screenshot 2026-11-29 at 6.21.39 PM.png`
+- **Sign Up Page Screenshot:** `recording_and_screenshots/Screenshot 2026-11-29 at 6.21.59 PM.png`
 
 ## 11. Known Limitations / Future Improvements
 - **Authentication Scope:** In accordance with Lectures 6–17, the **Login** and **Sign Up** forms are **demonstration-only**: they use `POST`, `{% csrf_token %}`, and server-side validation (required fields, email check, password length, and confirm-password matching) without storing plain-text passwords or enabling session-based authentication (`django.contrib.auth`). They should not be treated as production authentication.
