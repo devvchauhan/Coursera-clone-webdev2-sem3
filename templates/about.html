@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}About &amp; Help | LearnEra{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span>/</span>
+      <span>About</span>
+    </div>
+    <h1>About LearnEra</h1>
+    <p>An academic Django web application inspired by modern online learning platforms like Coursera.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="detail-card">
+        <h2>Our Mission</h2>
+        <p>
+          LearnEra organizes {{ total_courses }} structured courses across Data Science, Web Development, Artificial Intelligence, Cloud &amp; DevOps, and UI/UX Design into a clear, connected browsing experience.
+        </p>
+      </div>
+
+      <div class="detail-card">
+        <h2>How It Works</h2>
+        <p>
+          Start on the Home page, explore subject tracks in Categories, filter or search in the Courses catalog, and open any course card to read its full weekly syllabus and overview.
+        </p>
+      </div>
+
+      <div class="detail-card">
+        <h2>Need Help?</h2>
+        <p>
+          You can browse courses without signing in or test the Login and Sign Up validation forms using the links in the header and footer.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="{% url 'courses' %}" class="btn btn-primary">Browse Courses</a>
+      <a href="{% url 'categories' %}" class="btn btn-outline">View Categories</a>
+      <a href="{% url 'signup' %}" class="btn btn-outline">Create Account</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

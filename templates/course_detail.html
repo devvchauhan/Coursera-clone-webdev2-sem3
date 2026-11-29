@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+  {% if course %}{{ course.title }} | LearnEra{% else %}Course Not Found | LearnEra{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if course %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span>/</span>
+      <a href="{% url 'courses' %}">Courses</a>
+      <span>/</span>
+      <span>{{ course.category }}</span>
+    </div>
+    <span class="badge">{{ course.category|upper }}</span>
+    <h1 style="margin-top: 10px;">{{ course.title }}</h1>
+    <p>Offered by {{ course.partner }} &bull; Taught by {{ course.instructor }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail-grid">
+    <div>
+      <div class="detail-card" style="margin-bottom: 24px;">
+        <h2>About This Course</h2>
+        <p>{{ course.description }}</p>
+      </div>
+
+      <div class="detail-card">
+        <h2>Weekly Syllabus</h2>
+        <div class="syllabus-box">
+          {{ course.syllabus|linebreaks }}
+        </div>
+      </div>
+    </div>
+
+    <aside class="detail-card">
+      <img src="{% static course.image_name %}" alt="{{ course.title }}" class="course-thumb" style="border-radius: 8px; margin-bottom: 18px;">
+      <h2>Course Overview</h2>
+      <ul class="info-list">
+        <li><strong>Partner</strong><span>{{ course.partner }}</span></li>
+        <li><strong>Instructor</strong><span>{{ course.instructor }}</span></li>
+        <li><strong>Level</strong><span>{{ course.level }}</span></li>
+        <li><strong>Duration</strong><span>{{ course.duration_weeks }} weeks</span></li>
+        <li><strong>Rating</strong><span>{{ course.rating }} / 5.0</span></li>
+        <li><strong>Enrolled</strong><span>{{ course.students_enrolled }} learners</span></li>
+        <li><strong>Added On</strong><span>{{ course.created_date }}</span></li>
+      </ul>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up to Enroll</a>
+        <a href="{% url 'courses' %}?category={{ course.category }}" class="btn btn-outline">More in {{ course.category }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Related Courses in {{ course.category }}</h2>
+        <p>Continue exploring similar programs on LearnEra.</p>
+      </div>
+      <a href="{% url 'courses' %}" class="btn btn-outline btn-sm">View All Courses</a>
+    </div>
+
+    <div class="courses-grid">
+      {% for item in related_courses %}
+      <a href="{% url 'course_detail' item.id %}" class="course-card">
+        <img src="{% static item.image_name %}" alt="{{ item.title }}" class="course-thumb">
+        <div class="course-body">
+          <span class="course-partner">{{ item.partner }}</span>
+          <h3 class="course-title">{{ item.title }}</h3>
+          <p class="course-desc">{{ item.description|truncatewords:15 }}</p>
+          <div class="course-meta">
+            <span class="badge">{{ item.level }}</span>
+            <span>{{ item.duration_weeks }} weeks</span>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state">
+        <p>No other courses in this category yet. Browse the full catalog to discover more.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="section">
+  <div class="container">
+    <div class="empty-state">
+      <h1>Course Not Found</h1>
+      <p>The requested course ID does not exist in our catalog.</p>
+      <br>
+      <a href="{% url 'courses' %}" class="btn btn-primary">Browse All Courses</a>
+      <a href="{% url 'home' %}" class="btn btn-outline">Return Home</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

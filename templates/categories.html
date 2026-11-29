@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Categories | LearnEra{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span>/</span>
+      <span>Categories</span>
+    </div>
+    <h1>Explore Learning Categories</h1>
+    <p>Choose a subject track from our {{ total_courses }} available courses to start learning step by step.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="courses-grid">
+      {% for cat in categories %}
+      <div class="course-card">
+        <img src="{% static cat.image %}" alt="{{ cat.name }}" class="course-thumb">
+        <div class="course-body">
+          <span class="course-partner">{{ cat.count }} Course(s)</span>
+          <h2 class="course-title">{{ cat.name }}</h2>
+          <p class="course-desc">{{ cat.tagline }}</p>
+          {% if cat.top_course %}
+          <p style="font-size: 0.85rem; margin-bottom: 14px; color: #1f1f1f;">
+            <strong>Top Course:</strong>
+            <a href="{% url 'course_detail' cat.top_course.id %}" style="color: #0056d2; font-weight: 600;">
+              {{ cat.top_course.title }}
+            </a>
+          </p>
+          {% endif %}
+          <a href="{% url 'courses' %}?category={{ cat.name }}" class="btn btn-primary btn-sm">
+            Explore {{ cat.name }}
+          </a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state">
+        <p>No categories configured yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

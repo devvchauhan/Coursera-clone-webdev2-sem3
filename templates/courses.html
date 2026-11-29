@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Courses Catalog | LearnEra{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span>/</span>
+      <span>Courses</span>
+    </div>
+    <h1>Course Catalog</h1>
+    <p>Browse all {{ total_count }} courses across Data Science, Web Development, AI, Cloud, and Design.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-panel">
+      <form action="{% url 'courses' %}" method="GET" class="filter-form">
+        <div class="filter-group">
+          <label for="search-q">Search Courses</label>
+          <input type="text" id="search-q" name="q" value="{{ search_query }}" placeholder="Title, instructor, partner...">
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-category">Category</label>
+          <select id="filter-category" name="category">
+            <option value="">All Categories</option>
+            {% for cat in category_names %}
+            <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-level">Level</label>
+          <select id="filter-level" name="level">
+            <option value="">All Levels</option>
+            {% for lvl in levels %}
+            <option value="{{ lvl }}" {% if selected_level == lvl %}selected{% endif %}>{{ lvl }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-sort">Sort By</label>
+          <select id="filter-sort" name="sort">
+            <option value="popular" {% if sort_by == "popular" %}selected{% endif %}>Most Popular</option>
+            <option value="shortest" {% if sort_by == "shortest" %}selected{% endif %}>Shortest Duration</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <button type="submit" class="btn btn-primary">Apply</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>
+          {% if selected_category %}
+            {{ selected_category }} Courses
+          {% else %}
+            All Available Courses
+          {% endif %}
+        </h2>
+        <p>Showing {{ courses|length }} matching course(s).</p>
+      </div>
+      {% if selected_category or selected_level or search_query %}
+      <a href="{% url 'courses' %}" class="btn btn-outline btn-sm">Clear Filters</a>
+      {% endif %}
+    </div>
+
+    <div class="courses-grid">
+      {% for course in courses %}
+      <a href="{% url 'course_detail' course.id %}" class="course-card">
+        <img src="{% static course.image_name %}" alt="{{ course.title }}" class="course-thumb">
+        <div class="course-body">
+          <span class="course-partner">{{ course.partner }} &bull; {{ course.category }}</span>
+          <h3 class="course-title">{{ course.title }}</h3>
+          <p class="course-desc">{{ course.description|truncatewords:18 }}</p>
+          <div class="course-meta">
+            <span class="badge">{{ course.level }}</span>
+            <span>{{ course.rating }} &#9733; &bull; {{ course.duration_weeks }} wks</span>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state">
+        <h3>No matching courses found</h3>
+        <p>Try clearing your filters or searching with a different keyword.</p>
+        <br>
+        <a href="{% url 'courses' %}" class="btn btn-primary btn-sm">Reset Catalog</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

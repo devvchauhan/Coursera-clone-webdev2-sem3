@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="Online Learning Illustration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBF3FF"/>
+      <stop offset="100%" stop-color="#D6E6FF"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0056D2"/>
+      <stop offset="100%" stop-color="#003E99"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="400" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="470" cy="70" r="55" fill="#B8D4FF" opacity="0.7"/>
+  <circle cx="80" cy="340" r="70" fill="#CFE2FF" opacity="0.8"/>
+
+  <!-- Main dashboard card -->
+  <rect x="65" y="55" width="430" height="270" rx="16" fill="#FFFFFF" stroke="#D5E3F8" stroke-width="2"/>
+  <rect x="65" y="55" width="430" height="44" rx="16" fill="url(#cardGrad)"/>
+  <rect x="65" y="83" width="430" height="16" fill="url(#cardGrad)"/>
+  <circle cx="92" cy="77" r="6" fill="#7AB3FF"/>
+  <circle cx="112" cy="77" r="6" fill="#A9CEFF"/>
+  <circle cx="132" cy="77" r="6" fill="#FFFFFF"/>
+
+  <!-- Progress blocks -->
+  <rect x="92" y="120" width="220" height="16" rx="8" fill="#0F172A"/>
+  <rect x="92" y="148" width="160" height="10" rx="5" fill="#64748B"/>
+
+  <rect x="92" y="178" width="180" height="58" rx="10" fill="#F1F6FF" stroke="#CBE0FF" stroke-width="1.5"/>
+  <rect x="108" y="194" width="90" height="10" rx="5" fill="#0056D2"/>
+  <rect x="108" y="212" width="140" height="8" rx="4" fill="#94A3B8"/>
+
+  <rect x="288" y="178" width="180" height="58" rx="10" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+  <rect x="304" y="194" width="100" height="10" rx="5" fill="#15803D"/>
+  <rect x="304" y="212" width="130" height="8" rx="4" fill="#86EFAC"/>
+
+  <!-- Progress bar -->
+  <rect x="92" y="260" width="376" height="12" rx="6" fill="#E2E8F0"/>
+  <rect x="92" y="260" width="275" height="12" rx="6" fill="#0056D2"/>
+  <text x="92" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1E293B">Career Certificate Track • 74% Complete</text>
+
+  <!-- Floating badge -->
+  <rect x="320" y="305" width="205" height="62" rx="14" fill="#0056D2"/>
+  <text x="342" y="334" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Verified Curriculum</text>
+  <text x="342" y="353" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#CFE2FF">Hands-on Guided Modules</text>
+</svg>

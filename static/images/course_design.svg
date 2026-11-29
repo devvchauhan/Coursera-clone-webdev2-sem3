@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="UI/UX Design Course Banner">
+  <defs>
+    <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#g5)"/>
+  <rect x="52" y="40" width="130" height="100" rx="14" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="260" cy="95" r="52" fill="#FDE68A" opacity="0.9"/>
+  <rect x="80" y="62" width="74" height="12" rx="6" fill="#BE185D"/>
+  <rect x="80" y="84" width="54" height="10" rx="5" fill="#FDA4AF"/>
+  <rect x="80" y="104" width="66" height="10" rx="5" fill="#FDBA74"/>
+  <text x="52" y="185" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">UI / UX DESIGN</text>
+</svg>

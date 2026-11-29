@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Artificial Intelligence Course Banner">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#g3)"/>
+  <circle cx="110" cy="70" r="14" fill="#C4B5FD"/>
+  <circle cx="110" cy="140" r="14" fill="#C4B5FD"/>
+  <circle cx="200" cy="52" r="14" fill="#FFFFFF"/>
+  <circle cx="200" cy="105" r="14" fill="#FFFFFF"/>
+  <circle cx="200" cy="158" r="14" fill="#FFFFFF"/>
+  <circle cx="290" cy="105" r="18" fill="#FDE047"/>
+  <line x1="124" y1="70" x2="186" y2="52" stroke="#A78BFA" stroke-width="3"/>
+  <line x1="124" y1="70" x2="186" y2="105" stroke="#A78BFA" stroke-width="3"/>
+  <line x1="124" y1="140" x2="186" y2="105" stroke="#A78BFA" stroke-width="3"/>
+  <line x1="124" y1="140" x2="186" y2="158" stroke="#A78BFA" stroke-width="3"/>
+  <line x1="214" y1="52" x2="272" y2="105" stroke="#DDD6FE" stroke-width="3"/>
+  <line x1="214" y1="105" x2="272" y2="105" stroke="#DDD6FE" stroke-width="3"/>
+  <line x1="214" y1="158" x2="272" y2="105" stroke="#DDD6FE" stroke-width="3"/>
+  <text x="42" y="198" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ARTIFICIAL INTELLIGENCE</text>
+</svg>

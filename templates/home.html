@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}LearnEra | Learn Without Limits{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">{{ total_courses }} Career-Ready Courses Available</span>
+      <h1>Learn without limits and build job-ready skills</h1>
+      <p>
+        Start, switch, or advance your career with structured courses, guided projects, and verified learning tracks from leading academic and industry partners.
+      </p>
+
+      <form action="{% url 'courses' %}" method="GET" class="hero-search">
+        <input type="text" name="q" placeholder="Search Python, Django, Data Science, UI/UX..." aria-label="Search courses">
+        <button type="submit" class="btn btn-primary">Find Courses</button>
+      </form>
+
+      <div class="hero-actions">
+        <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">Join for Free</a>
+        <a href="{% url 'courses' %}" class="btn btn-outline btn-lg">Explore Courses</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="{% static 'images/hero_learning.svg' %}" alt="LearnEra online learning dashboard preview">
+    </div>
+  </div>
+</section>
+
+<section class="partners-strip">
+  <div class="container partners-inner">
+    <span class="partners-label">Learn from specialized partner institutes:</span>
+    <div class="partner-badges">
+      <span class="partner-pill">TechVarsity</span>
+      <span class="partner-pill">DataCraft Institute</span>
+      <span class="partner-pill">NeuralWorks Lab</span>
+      <span class="partner-pill">CloudLabs Academy</span>
+      <span class="partner-pill">PixelStudio School</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Explore by Category</h2>
+        <p>Select a learning track to filter courses directly in the catalog.</p>
+      </div>
+      <a href="{% url 'categories' %}" class="btn btn-outline btn-sm">View All Categories</a>
+    </div>
+
+    <div class="category-grid">
+      {% for cat in categories %}
+      <a href="{% url 'courses' %}?category={{ cat.name }}" class="category-card">
+        <div>
+          <h3>{{ cat.name }}</h3>
+          <p>{{ cat.tagline }}</p>
+        </div>
+        <span class="category-count">{{ cat.count }} Course(s) &rarr;</span>
+      </a>
+      {% empty %}
+      <div class="empty-state">
+        <p>No categories available right now.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Most Popular Courses</h2>
+        <p>Click any course card to view its syllabus, instructor, and enrollment details.</p>
+      </div>
+      <a href="{% url 'courses' %}" class="btn btn-primary btn-sm">Browse All ({{ total_courses }})</a>
+    </div>
+
+    <div class="courses-grid">
+      {% for course in featured_courses|slice:":4" %}
+      <a href="{% url 'course_detail' course.id %}" class="course-card">
+        <img src="{% static course.image_name %}" alt="{{ course.title }}" class="course-thumb">
+        <div class="course-body">
+          <span class="course-partner">{{ course.partner }}</span>
+          <h3 class="course-title">{{ course.title }}</h3>
+          <p class="course-desc">{{ course.description|truncatewords:16 }}</p>
+          <div class="course-meta">
+            <span class="badge">{{ course.level }}</span>
+            <span>Rating: {{ course.rating }} &bull; {{ course.duration_weeks }} wks</span>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state">
+        <p>No courses found in the catalog yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Quick-Start Courses (4 Weeks or Less)</h2>
+        <p>Short, focused programs you can complete within a month.</p>
+      </div>
+      <a href="{% url 'courses' %}?sort=shortest" class="btn btn-outline btn-sm">Sort by Shortest</a>
+    </div>
+
+    <div class="courses-grid">
+      {% for course in short_courses %}
+      <a href="{% url 'course_detail' course.id %}" class="course-card">
+        <img src="{% static course.image_name %}" alt="{{ course.title }}" class="course-thumb">
+        <div class="course-body">
+          <span class="course-partner">{{ course.partner }}</span>
+          <h3 class="course-title">{{ course.title }}</h3>
+          <p class="course-desc">{{ course.description|truncatewords:15 }}</p>
+          <div class="course-meta">
+            <span class="badge">{{ course.category }}</span>
+            <span>{{ course.duration_weeks }} weeks</span>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state">
+        <p>No short courses available right now.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

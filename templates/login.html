@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Log In | LearnEra{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <h1>Welcome Back</h1>
+      <p class="auth-subtitle">Log in to continue your learning journey on LearnEra.</p>
+
+      {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+      {% endif %}
+
+      {% if success %}
+      <div class="alert alert-success">{{ success }}</div>
+      {% endif %}
+
+      <form action="{% url 'login' %}" method="POST" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="login-email">Email or Username *</label>
+          <input type="text" id="login-email" name="email" value="{{ email }}" placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password *</label>
+          <input type="password" id="login-password" name="password" placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>New to LearnEra? <a href="{% url 'signup' %}">Create an account</a></span>
+        <a href="{% url 'home' %}">&larr; Return to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

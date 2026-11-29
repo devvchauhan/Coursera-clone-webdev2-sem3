@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Cloud and DevOps Course Banner">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#g4)"/>
+  <circle cx="165" cy="98" r="38" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="215" cy="86" r="46" fill="#FFFFFF"/>
+  <circle cx="262" cy="104" r="32" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="135" y="102" width="155" height="34" rx="17" fill="#FFFFFF"/>
+  <text x="44" y="185" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CLOUD &amp; DEVOPS</text>
+</svg>
