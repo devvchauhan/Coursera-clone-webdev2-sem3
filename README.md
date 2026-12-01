@@ -4,9 +4,11 @@
 **LearnEra — Online Learning Portal** (Coursera-Inspired Multi-Page Django Web Application)
 
 ## 2. Student Details
-- **Student Name:** `[Your Name]`
-- **Roll Number:** `[Your Roll Number]`
-- **Section:** `[Your Section]`
+Divyaratan Singh Chandel  2502140126
+Dev Chauhan 2502140022
+Aishwarya Bajpai 2502140010
+Shiv Kuriyal 2502140074
+Dhruv Singla 2502140111
 
 ## 3. Project Objective
 To build a structured, multi-page Django web application using MVT (Model-View-Template) architecture, URL routing, dynamic routing, template inheritance, template filters and loops, static files (CSS, JS, SVG images), SQLite ORM models, Django Admin customization, and HTML POST forms with CSRF protection and server-side validation.
